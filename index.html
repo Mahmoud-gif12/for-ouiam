@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ouiam OS">
+    <title>Ouiam OS ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bg-music" loop><source src="our-song.mp3" type="audio/mpeg"></audio>
+
+    <div id="lock-screen" class="active-scene">
+        <div class="lock-icon">🔒</div>
+        <h2>Heart Lock System</h2>
+        <input type="password" id="password-input" placeholder="Password (Hint: Her name)">
+        <button id="unlock-btn" class="netflix-btn">Unlock</button>
+        <p id="lock-message" class="tease-msg"></p>
+    </div>
+
+    <div id="home-screen" class="hidden">
+        <div class="status-widget">
+            <div class="time-col">
+                <span id="m-weather">🌙</span> <span id="m-time">00:00</span> <span class="time-label">Mahmoud</span>
+            </div>
+            <div class="time-separator">|</div>
+            <div class="time-col">
+                <span id="o-weather">☀️</span> <span id="o-time">00:00</span> <span class="time-label">Ouiam</span>
+            </div>
+        </div>
+
+        <h1 class="glow-text" style="margin-top: 60px;">Welcome, Beautiful.</h1>
+        
+        <div class="app-grid">
+            <button class="app-icon" onclick="openApp('app-story')">🎬<br>Our Story</button>
+            <button class="app-icon" onclick="openApp('app-vault')">💌<br>The Vault</button>
+            <button class="app-icon" onclick="openApp('app-universe')">🌌<br>Universe</button>
+            <button class="app-icon" onclick="openApp('app-heartbeat')">💓<br>Heartbeat</button>
+            <button class="app-icon" onclick="openApp('app-game')">👾<br>Mini Game</button>
+            <button class="app-icon" onclick="openApp('app-letter')">📝<br>Letter</button>
+            <button class="app-icon" onclick="openApp('app-thought')">💭<br>Thoughts</button>
+            <button class="app-icon" onclick="openApp('app-distance')">📍<br>Distance</button>
+            <button class="app-icon" onclick="openApp('app-daily')">📬<br>Daily</button>
+            <button class="app-icon" onclick="openApp('app-weather')">🌧️<br>Weather</button>
+        </div>
+    </div>
+
+    <div id="app-story" class="app-screen hidden">
+        <button class="back-btn" onclick="closeApp()" style="z-index: 2000;">⬅ Home</button>
+        
+        <div class="cinematic-bar top" id="bar-top"></div>
+        <div class="cinematic-bar bottom" id="bar-bottom"></div>
+
+        <div id="netflix-dashboard" class="hero-banner">
+            <div class="netflix-nav">
+                <span class="logo">NETFLIX</span>
+                <div class="nav-avatar">O</div>
+            </div>
+            <div class="hero-vignette"></div>
+            <div class="hero-content">
+                <div class="top-10-badge"><span>TOP</span> 10</div>
+                <h1 class="movie-title">THE DISTANCE<br>BETWEEN US</h1>
+                <div class="movie-meta">
+                    <span class="match">100% Match</span>
+                    <span class="year">2026</span>
+                    <span class="rating">TV-MA</span>
+                    <span class="duration">1 Season</span>
+                </div>
+                <p class="movie-desc">Two screens, 10,460 kilometers, and a countdown to the season finale. Starring Mahmoud & Ouiam.</p>
+                <div class="hero-buttons">
+                    <button id="play-story-btn" class="play-btn">▶ Play</button>
+                    <button class="info-btn">ⓘ More Info</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="movie-phase" class="hidden" style="width: 100%; height: 100%;">
+            <div id="whatsapp-wrapper">
+                <div class="wa-header">
+                    <div class="wa-avatar">M</div>
+                    <div class="wa-info"><h3>Mahmoud ❤️</h3><p>typing...</p></div>
+                </div>
+                <div id="chat-container">
+                    <div class="typing-indicator hidden" id="typing"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+
+            <div id="finale-wrapper" class="hidden">
+                <canvas id="particle-canvas"></canvas>
+                <div id="countdown-container" class="hidden">
+                    <p>Time until the season finale:</p>
+                    <h2 id="countdown">Calculating...</h2>
+                    <button id="secret-btn" class="hidden netflix-btn">Unlock Final Message 💌</button>
+                </div>
+            </div>
+            
+            <div id="secret-page" class="hidden">
+                <div class="secret-content">
+                    <img src="her-pic.jpg" alt="Us" class="polaroid-pic">
+                    <h2>Will you stay forever with me?</h2>
+                    <div class="button-group">
+                        <button id="yes-btn" class="netflix-btn">Yes, forever 💞</button>
+                        <button id="no-btn" class="netflix-btn-secondary">No</button> 
+                    </div>
+                    <button id="story-home-btn" class="back-btn hidden" style="position: relative; margin-top: 30px; left: 0; top: 0;" onclick="closeApp()">⬅ Return to Home OS</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-vault" class="app-screen hidden">
+        <button class="back-btn" onclick="closeApp()">⬅ Home</button>
+        <div id="vault-content">
+            <h2>Memory Vault</h2>
+            <p class="hint-text">(Hint: Double tap the background...)</p>
+            
+            <div class="polaroid-gallery">
+                <div class="polaroid" onclick="this.classList.toggle('revealed')">
+                    <div class="front">Tap Me</div><div class="back">That 4 AM call.</div>
+                </div>
+                <div class="polaroid" onclick="this.classList.toggle('revealed')">
+                    <div class="front">Tap Me</div><div class="back">I love your smile.</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">"Open When..."</h3>
+            <div class="vault-row">
+                <div class="envelope" onclick="openLetter('miss')">You Miss Me</div>
+                <div class="envelope" onclick="openLetter('sad')">You're Sad</div>
+            </div>
+        </div>
+
+        <div id="domain-expansion" class="hidden">
+            <h1 class="glow-text">Domain Expansion: Infinite Love 🌌</h1>
+            <div class="floating-gallery">
+                <div class="float-pic"><img src="her-pic.jpg"></div>
+                <div class="float-pic"><img src="her-pic.jpg"></div>
+            </div>
+            <button class="netflix-btn" style="margin-top: 50px;" onclick="closeDomain()">Return</button>
+        </div>
+    </div>
+
+    <div id="letter-modal" class="hidden">
+        <div class="letter-content">
+            <h2 id="letter-title"></h2><p id="letter-body"></p>
+            <button onclick="closeLetter()" class="netflix-btn">Close</button>
+        </div>
+    </div>
+
+    <div id="app-universe" class="app-screen hidden">
+        <button class="back-btn" onclick="closeApp()">⬅ Home</button>
+        <h2>The Universe of Us</h2>
+        <div class="galaxy-map">
+            <div class="star" style="top: 20%; left: 30%;" onclick="showStar('The day I realized it was you.')">✨</div>
+            <div class="star" style="top: 50%; left: 70%;" onclick="showStar('Every mile is worth it.')">🌟</div>
+            <div class="star" style="top: 80%; left: 40%;" onclick="showStar('July 4, 2026.')">💫</div>
+        </div>
+        <div id="star-message" class="hidden"></div>
+    </div>
+
+    <div id="app-heartbeat" class="app-screen hidden">
+        <button class="back-btn" onclick="closeApp()">⬅ Home</button>
+        <h2>Heartbeat Sync</h2>
+        <p>Tap the heart to see how it reacts to you.</p>
+        <div class="heartbeat-monitor"><div id="beating-heart">❤️</div></div>
+        <p id="heart-msg">Resting heart rate...</p>
+    </div>
+
+    <div id="app-game" class="app-screen hidden">
+        <button class="back-btn" onclick="closeApp(); endGame();">⬅ Home</button>
+        <h2 style="font-family: 'Press Start 2P'; font-size: 0.8rem; margin-top:50px;">Catch 5 Hearts!</h2>
+        <p style="font-family: 'Press Start 2P'; font-size: 0.6rem;">Tap to jump</p>
+        <canvas id="game-canvas"></canvas>
+    </div>
+
+    <div id="app-letter" class="app-screen hidden">
+        <button class="back-btn" onclick="closeApp()">⬅ Home</button>
+        <div class="cinematic-container">
+            <p id="typed-letter"></p>
+            <h1 id="glowing-name" class="hidden">Ouiam ❤️</h1>
+        </div>
+        <div id="movie-ending" class="hidden">
+            <h2 class="fade-text">Some distances are temporary...</h2>
+            <h2 class="fade-text delay">But this story is forever.</h2>
+            <button class="netflix-btn fade-text delay-long" style="margin-top: 50px;" onclick="closeApp()">Return to OS</button>
+        </div>
+    </div>
+
+    <div id="app-thought" class="app-screen hidden">
+        <button class="back-btn" onclick="closeApp()">⬅ Home</button>
+        <h2>What am I thinking?</h2>
+        <div class="thought-container">
+            <p id="thought-display">Tap the brain to read my mind...</p>
+            <button id="think-btn" class="big-emoji-btn">🧠</button>
+        </div>
+    </div>
+
+    <div id="app-distance" class="app-screen hidden">
+        <button class="back-btn" onclick="closeApp()">⬅ Home</button>
+        <h2>The Distance Between Us</h2>
+        <div class="distance-map-ui">
+            <div class="location">
+                <div class="pin">🇨🇳</div><p>Mahmoud<br><span class="country-text">China</span></p>
+            </div>
+            <div class="animated-line"><div class="traveling-dot"></div></div>
+            <div class="location">
+                <div class="pin pulse-pin">🇲🇦</div><p>Ouiam<br><span class="country-text">Morocco</span></p>
+            </div>
+        </div>
+        <div class="distance-counter">
+            <span id="km-counter">0</span> <span class="km-text">km</span>
+        </div>
+        <p class="distance-msg">10,460 kilometers apart.<br>But no matter the miles, you are always right here in my heart.</p>
+    </div>
+
+    <div id="app-daily" class="app-screen hidden">
+        <button class="back-btn" onclick="closeApp()">⬅ Home</button>
+        <h2>Daily Love Note</h2>
+        <p style="font-size: 0.8rem; color: #888;">Open one per day.</p>
+        <div class="daily-box">
+            <button id="daily-envelope" class="big-emoji-btn">💌</button>
+            <p id="daily-message">Tap to unlock today's note!</p>
+        </div>
+    </div>
+
+    <div id="app-weather" class="app-screen hidden">
+        <button class="back-btn" onclick="closeApp()" style="z-index: 20;">⬅ Home</button>
+        
+        <div id="weather-background-effect"></div>
+        
+        <div class="weather-content" style="z-index: 10;">
+            <h2>Emotional Forecast 🌡️</h2>
+            <div id="weather-icon" class="big-emoji-btn" style="font-size: 6rem; cursor: default;">🌧️</div>
+            <p id="today-emotion">Today's emotion: Missing You</p>
+            <p>Forecast: Love increasing 💖 100%</p>
+        </div>
+        
+        <div class="vault-row" style="z-index: 10; flex-wrap: wrap;">
+            <button class="netflix-btn" style="background: #2980b9;" onclick="setWeather('rain')">🌧️ Rain</button>
+            <button class="netflix-btn" style="background: #f39c12;" onclick="setWeather('sun')">☀️ Sun</button>
+            <button class="netflix-btn" style="background: #8e44ad;" onclick="setWeather('stars')">🌌 Stars</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

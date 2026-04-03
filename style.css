@@ -1,0 +1,183 @@
+:root { --bg-dark: #050505; --accent: #e50914; --text-light: #f8f8f8; }
+body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: var(--bg-dark); font-family: 'Poppins', sans-serif; color: var(--text-light); overflow: hidden; }
+.hidden { display: none !important; opacity: 0; }
+.active-scene { display: flex; flex-direction: column; width: 100%; height: 100%; justify-content: center; align-items: center; }
+
+/* Globals & Buttons */
+button { font-family: 'Poppins'; cursor: pointer; outline: none; }
+.netflix-btn { background: var(--accent); color: white; border: none; padding: 12px 25px; border-radius: 5px; font-weight: bold; z-index: 2; box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4); transition: transform 0.2s; }
+.netflix-btn:hover { transform: scale(1.05); }
+.netflix-btn-secondary { background: #333; color: white; border: none; padding: 12px 25px; border-radius: 5px; font-weight: bold; position: absolute; right: 0; z-index: 1; }
+.back-btn { position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.5); color: white; padding: 8px 15px; border-radius: 20px; z-index: 2000; transition: background 0.2s; backdrop-filter: blur(5px); }
+.back-btn:hover { background: rgba(255,255,255,0.3); }
+.big-emoji-btn { background: transparent; border: none; font-size: 5rem; cursor: pointer; transition: transform 0.2s; margin: 20px 0; }
+.big-emoji-btn:hover { transform: scale(1.1); }
+.big-emoji-btn:active { transform: scale(0.9); }
+
+/* Lock Screen & Dual Timezone */
+#lock-screen input { padding: 15px; border-radius: 25px; border: 2px solid #333; background: #111; color: white; text-align: center; margin-bottom: 20px; width: 80%; max-width: 300px; }
+.tease-msg { color: #ff4d6d; font-size: 0.9rem; height: 20px; margin-top: 15px; }
+
+.status-widget { 
+    position: absolute; top: 20px; 
+    background: rgba(255,255,255,0.1); padding: 8px 20px; 
+    border-radius: 30px; font-size: 0.75rem; 
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); 
+    z-index: 10; display: flex; gap: 10px; align-items: center;
+}
+.time-col { display: flex; align-items: center; gap: 5px; }
+.time-separator { color: rgba(255,255,255,0.3); }
+
+/* --- THE COLOR UPDATE IS RIGHT HERE --- */
+#m-time { color: #46d369; font-weight: bold; } /* Mahmoud is Green */
+#o-time { color: #ffb3c1; font-weight: bold; text-shadow: 0 0 5px rgba(255, 179, 193, 0.5); } /* Ouiam is Pink */
+
+.time-label { color: #aaa; }
+
+.glow-text { text-shadow: 0 0 15px var(--accent); z-index: 10; }
+
+#home-screen {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;
+    background: linear-gradient(-45deg, #050505, #141414, #0f0c29, #050505);
+    background-size: 400% 400%; animation: menuGradientBG 15s ease infinite;
+}
+@keyframes menuGradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+.app-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px; max-height: 55vh; overflow-y: auto; padding: 10px; z-index: 10; }
+.app-icon { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); width: 110px; height: 110px; border-radius: 25px; font-size: 1.5rem; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.app-icon:hover { transform: scale(1.05); border-color: var(--accent); background: rgba(255,255,255,0.1); }
+
+/* Base App Screen */
+.app-screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-dark); z-index: 50; display: flex; flex-direction: column; align-items: center; }
+
+/* APP 1: Story (Netflix UI) */
+.hero-banner { width: 100%; height: 100%; background: url('https://images.unsplash.com/photo-1517816743773-6e0fd5ce925c?q=80&w=2070&auto=format&fit=crop') center/cover; position: absolute; top: 0; left: 0; animation: slowZoom 20s infinite alternate linear; }
+@keyframes slowZoom { from { background-size: 100%; } to { background-size: 110%; } }
+.netflix-nav { position: absolute; top: 0; left: 0; width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 10; box-sizing: border-box; background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent); }
+.netflix-nav .logo { color: var(--accent); font-size: 1.8rem; font-weight: 900; font-family: 'Arial Black', sans-serif; letter-spacing: 1px; }
+.nav-avatar { width: 35px; height: 35px; background: var(--accent); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; }
+.hero-vignette { position: absolute; width: 100%; height: 100%; background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 50%), linear-gradient(to top, var(--bg-dark) 0%, transparent 50%); }
+.hero-content { position: absolute; bottom: 15%; left: 5%; width: 90%; max-width: 600px; z-index: 2; text-align: left; }
+.top-10-badge { display: inline-flex; align-items: center; background: var(--accent); color: white; padding: 3px 8px; font-size: 0.7rem; font-weight: bold; margin-bottom: 10px; border-radius: 3px; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+.top-10-badge span { font-size: 0.9rem; margin-right: 4px; }
+.movie-title { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800; margin: 0 0 10px 0; line-height: 1.1; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+.movie-meta { display: flex; gap: 12px; align-items: center; font-size: 0.9rem; margin-bottom: 15px; font-weight: bold; color: #bcbcbc; }
+.match { color: #46d369; }
+.rating { border: 1px solid #bcbcbc; padding: 1px 5px; border-radius: 3px; font-size: 0.8rem; }
+.movie-desc { font-size: clamp(0.9rem, 3vw, 1.2rem); text-shadow: 1px 1px 2px rgba(0,0,0,0.8); margin-bottom: 20px; color: #ddd; }
+.hero-buttons { display: flex; gap: 10px; }
+.play-btn { background: white; color: black; padding: 10px 25px; border: none; border-radius: 4px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: 0.2s; }
+.play-btn:hover { background: rgba(255,255,255,0.8); }
+.info-btn { background: rgba(109, 109, 110, 0.7); color: white; padding: 10px 25px; border: none; border-radius: 4px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: 0.2s; }
+.info-btn:hover { background: rgba(109, 109, 110, 0.4); }
+
+.cinematic-bar { position: fixed; left: 0; width: 100%; height: 12vh; background: #000; z-index: 1000; transition: transform 2s ease-in-out; }
+.cinematic-bar.top { top: 0; transform: translateY(-100%); }
+.cinematic-bar.bottom { bottom: 0; transform: translateY(100%); }
+.cinematic-bar.active { transform: translateY(0); }
+
+#whatsapp-wrapper { width: 100%; max-width: 500px; height: 100%; background: #0b141a; display: flex; flex-direction: column; align-self: center;}
+.wa-header { height: 60px; background: #202c33; display: flex; align-items: center; padding: 0 15px; position: relative; z-index: 10; margin-top: 12vh; }
+.wa-avatar { width: 40px; height: 40px; border-radius: 50%; background: #00a884; display: flex; justify-content: center; align-items: center; margin-right: 15px; font-weight: bold; }
+.wa-info h3 { margin: 0; font-size: 1rem; } .wa-info p { margin: 0; font-size: 0.8rem; color: #00a884; }
+#chat-container { padding: 20px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; flex-grow: 1; padding-bottom: 15vh;}
+.wa-msg { background: #202c33; padding: 10px 15px; border-radius: 8px; align-self: flex-start; max-width: 80%; animation: popIn 0.3s forwards; font-size: 0.95rem; }
+.typing-indicator { background: #202c33; padding: 10px 15px; border-radius: 20px; align-self: flex-start; }
+.typing-indicator span { display: inline-block; width: 6px; height: 6px; background: #8696a0; border-radius: 50%; animation: bounce 1.4s infinite; margin: 0 2px; }
+
+#finale-wrapper { position: absolute; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; z-index: 10; }
+#particle-canvas { position: absolute; top: 15%; width: 100%; }
+#countdown-container { margin-top: 30vh; text-align: center; z-index: 20; padding: 0 20px;}
+#countdown { font-size: clamp(2rem, 6vw, 3rem); color: var(--accent); margin-bottom: 20px; text-shadow: 0 0 15px rgba(229, 9, 20, 0.6);}
+#secret-page { position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 50; }
+.polaroid-pic { width: clamp(150px, 40vw, 250px); border: 10px solid white; border-bottom: 35px solid white; transform: rotate(-3deg); margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.button-group { position: relative; height: 60px; display: flex; justify-content: center; gap: 10px; margin-top: 20px; width: 280px;}
+
+/* APP 2: Vault */
+#vault-content { margin-top: 80px; width: 90%; text-align: center; }
+.hint-text { font-size: 0.8rem; color: #888; }
+.polaroid-gallery { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+.polaroid { width: 100px; height: 120px; perspective: 1000px; cursor: pointer; }
+.polaroid .front, .polaroid .back { width: 100%; height: 100%; position: absolute; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 5px; transition: transform 0.6s; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+.polaroid .front { background: white; color: black; border: 5px solid white; border-bottom: 20px solid white; font-weight: bold; font-size: 0.8rem; }
+.polaroid .back { background: var(--accent); transform: rotateY(180deg); font-size: 0.7rem; padding: 5px; }
+.polaroid.revealed .front { transform: rotateY(180deg); }
+.polaroid.revealed .back { transform: rotateY(360deg); }
+.vault-row { display: flex; gap: 15px; justify-content: center; margin-top: 15px; }
+.envelope { width: 120px; height: 70px; background: #222; border: 1px solid #444; display: flex; justify-content: center; align-items: center; border-radius: 5px; cursor: pointer; font-size: 0.8rem; transition: 0.2s;}
+.envelope:hover { background: var(--accent); border-color: var(--accent); }
+#letter-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; display: flex; justify-content: center; align-items: center; }
+.letter-content { background: white; color: black; padding: 30px; border-radius: 10px; width: 80%; max-width: 400px; text-align: center; }
+#domain-expansion { position: fixed; width: 100%; height: 100%; background: #000; z-index: 3000; display: flex; flex-direction: column; justify-content: center; align-items: center; perspective: 1000px; }
+.floating-gallery { display: flex; gap: 20px; transform-style: preserve-3d; animation: spin 20s infinite linear; }
+.float-pic img { width: 120px; border: 5px solid white; box-shadow: 0 0 30px rgba(255,255,255,0.3); }
+.float-pic:nth-child(1) { transform: translateZ(80px) rotateY(15deg); }
+.float-pic:nth-child(2) { transform: translateZ(-80px) rotateY(-15deg); }
+
+/* APP 3: Universe */
+.galaxy-map { position: relative; width: 90%; max-width: 400px; height: 50vh; background: radial-gradient(circle, #1a1a2e, #000); border-radius: 20px; margin-top: 60px; border: 1px solid #333; overflow: hidden; }
+.star { position: absolute; font-size: 1.5rem; cursor: pointer; animation: twinkle 2s infinite alternate; }
+#star-message { margin-top: 20px; font-size: 1.1rem; color: #ffb3c1; text-align: center; height: 50px;}
+
+/* APP 4: Heartbeat */
+.heartbeat-monitor { height: 40vh; display: flex; align-items: center; margin-top: 50px; }
+#beating-heart { font-size: 6rem; cursor: pointer; animation: beat 2s infinite cubic-bezier(0.2, 0.6, 0.3, 1); user-select: none; transition: animation-duration 0.3s; }
+#heart-msg { color: #aaa; margin-top: 20px; font-size: 1.1rem;}
+
+/* APP 5: Game */
+canvas#game-canvas { background: #000; border: 4px solid #fff; max-width: 90%; margin-top: 20px; }
+
+/* APP 6: Cinematic Letter */
+.cinematic-container { width: 90%; max-width: 500px; text-align: center; margin-top: 15vh; }
+#typed-letter { font-size: 1.2rem; line-height: 1.8; min-height: 150px; }
+#glowing-name { font-size: 3.5rem; color: #ffb3c1; text-shadow: 0 0 30px var(--accent); animation: popIn 2s forwards; margin-top: 20px;}
+#movie-ending { position: absolute; width: 100%; height: 100%; background: black; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; }
+.fade-text { font-size: 1.5rem; opacity: 0; animation: fadeInHold 4s forwards; margin: 20px 0; text-align: center; }
+.delay { animation-delay: 3s; }
+.delay-long { animation-delay: 6s; }
+
+/* APP 7: Thoughts */
+.thought-container { text-align: center; width: 80%; margin-top: 50px; }
+#thought-display { font-size: 1.2rem; min-height: 80px; font-style: italic; color: #ffb3c1; transition: opacity 0.3s;}
+
+/* APP 8: Distance Tracker */
+.distance-map-ui { display: flex; align-items: center; justify-content: space-between; width: 90%; max-width: 500px; margin-top: 60px; }
+.location { text-align: center; }
+.pin { font-size: 2.5rem; }
+.pulse-pin { animation: pulsePin 1.5s infinite alternate; }
+.animated-line { flex-grow: 1; height: 2px; background: repeating-linear-gradient(90deg, #333, #333 5px, transparent 5px, transparent 10px); position: relative; margin: 0 15px; }
+.traveling-dot { width: 10px; height: 10px; background: var(--accent); border-radius: 50%; position: absolute; top: -4px; animation: travel 3s linear infinite; box-shadow: 0 0 10px var(--accent); }
+.country-text { font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+.distance-counter { margin-top: 40px; text-align: center; }
+#km-counter { font-size: 3.5rem; font-weight: 800; color: var(--accent); text-shadow: 0 0 20px rgba(229, 9, 20, 0.6); }
+.km-text { font-size: 1.2rem; color: #aaa; font-weight: 600; }
+.distance-msg { margin-top: 30px; font-size: 1.1rem; text-align: center; width: 85%; line-height: 1.6; color: #ffb3c1; }
+
+/* APP 9: Daily Note */
+.daily-box { display: flex; flex-direction: column; align-items: center; margin-top: 50px; width: 85%; text-align: center; }
+#daily-message { font-size: 1.1rem; line-height: 1.6; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); transition: opacity 0.5s; }
+
+/* APP 10: Weather of Emotions */
+.weather-content { text-align: center; width: 80%; padding: 20px; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); border-radius: 15px; margin-top: 80px; margin-bottom: 40px; border: 1px solid rgba(255,255,255,0.1); }
+#today-emotion { font-size: 1.3rem; color: white; font-weight: 600; }
+#weather-background-effect { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; transition: background 1s ease; }
+.weather-rain { background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364); }
+.weather-rain::before { content: ''; position: absolute; width: 100%; height: 100%; top: 0; left: 0; background: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); opacity: 0.1; animation: rainAnimate 0.5s linear infinite; }
+@keyframes rainAnimate { from { background-position: 0 0; } to { background-position: 0 100%; } }
+.weather-sun { background: linear-gradient(to bottom, #f9d423, #ff4e50); }
+.weather-sun::before { content: ''; position: absolute; top: 15%; left: 15%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 70%); box-shadow: 0 0 100px #fff; border-radius: 50%; animation: sunGlow 4s infinite alternate; }
+@keyframes sunGlow { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.1); opacity: 1; } }
+.weather-stars { background: radial-gradient(circle, #1a1a2e 0%, #000 100%); }
+.weather-stars::before { content: ''; position: absolute; width: 100%; height: 100%; background: url('https://raw.githubusercontent.com/frontend-joe/css-starfield/master/stars.png'); opacity: 0.5; }
+.weather-stars::after { content: ''; position: absolute; width: 100%; height: 100%; background: url('https://raw.githubusercontent.com/frontend-joe/css-starfield/master/twinkling.png'); animation: twinkChange 2s infinite alternate; }
+@keyframes twinkChange { from { opacity: 0.2; } to { opacity: 0.8; } }
+
+/* Shared Keyframes */
+@keyframes popIn { from { opacity: 0; transform: scale(0.9) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes bounce { 40% { transform: translateY(-5px); } }
+@keyframes twinkle { to { opacity: 0.4; transform: scale(0.8); } }
+@keyframes spin { 100% { transform: rotateY(360deg); } }
+@keyframes beat { 50% { transform: scale(1.3); } }
+@keyframes travel { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes pulsePin { 0% { transform: translateY(0); } 100% { transform: translateY(-10px); } }
+@keyframes fadeInHold { to { opacity: 1; transform: translateY(0); } }
